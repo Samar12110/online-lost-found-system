@@ -1,62 +1,45 @@
-## Online-lost-found-system-website.
---
+# Online Lost and Found System
 
-->Sorry for Not providing live link for this project. Having some major problems or issues. 
+A full-stack web app for reporting and recovering lost items. You report a lost or found item with a photo and a map pin, browse and search what others have posted, and the app suggests possible matches between lost and found reports.
 
---
- 🛠Tech Stack
+College project by **Samar Vijay Singh**, **Anup Shahi** and **Nishant Kumar**.
 
-Frontend: HTML, CSS, JavaScript
-Backend: Python (Flask)
-Database: MySQL
-Authentication: Firebase
-Map Integration: Leaflet Map API
-using AI tools for problems solving
-and make site better and efficient. 
+Original repository, where the work started: https://github.com/AnupShahi07/Online-lost-found-system-website.
 
----
+## What it does
 
-📋Description
+- Sign up and sign in with email/password or Google (Firebase Authentication)
+- Report a lost item or a found item with photo upload, category, date, contact details and map location
+- Browse and search listings
+- Matching screen that suggests possible lost-found pairs
+- Leaflet map with OpenStreetMap Nominatim search and reverse geocoding
+- Profile panel to view and delete your own reports
+- Contact and feedback forms that write to Firestore
 
-A full-stack web application that helps users report lost or found items, search existing listings, and use map-based geolocation to improve item recovery. The system simplifies the process of connecting finders and seekers.
+## Stack
 
----
+Flask (Python) for the API, MySQL for items, Firebase for authentication and the contact forms, plain HTML/CSS/JavaScript for the front end, Leaflet for maps.
 
-Features
+## Running it locally
 
-1.User Authentication using Firebase (Google & email login)
+1. **Database.** Import the schema, then create the database it expects:
+   ```
+   mysql -u root -p < "project user data.sql"
+   ```
+2. **Backend.**
+   ```
+   cd project
+   python -m venv .venv
+   source .venv/bin/activate      # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   cp .env.example .env           # then fill in your MySQL details
+   python main.py
+   ```
+   It serves on http://127.0.0.1:5000.
+3. **Front end.** Open the HTML pages with Live Server on port 5500. CORS in `main.py` only allows `http://127.0.0.1:5500`, so a different port will fail.
+4. **Firebase.** Put your own `apiKey` into `firestored.js`. The original key was removed before this was published, so sign-in and the contact forms will not work until you add one.
 
-2.Report Lost & Found Items with details and images
+## Notes
 
-3.Interactive Map using Leaflet to show item locations
-
-4.Search System to find matching lost/found items
-
-5.User Profile Panel to view and manage reported items
-
-6.Matching System to suggest possible found-lost pairs
-
----
-
-Roles & Contributions
-
-
-[Team Name]:
-
-1) Anup shahi
-2) Samar Vijay Singh
-3) Nishant kumar
-
-The frontend-backend integration
-Built user login system with Firebase
-Implemented reporting, profile panel, and map integration
-Designed database schema and Flask routing logic
-
-
-Assisted in UI design and JavaScript functionalities and Ai image generation.
-Contributed to styling, form validation, and responsiveness
-Helped with testing, deployment support 
-and managing Database
-helped in suggestions ideas to improve 
-website to make it user friendly and 
-interactive. 
+- There is no live demo. The Firebase project belongs to the original author and its key is not published.
+- Screenshots of every screen are in `project/images`.
